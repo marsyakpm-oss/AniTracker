@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>AniTracker • Journal</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+
+  <div class="page-container">
+
+    <nav class="top-tabs">
+      <button class="tab-btn" onclick="goHome()">dashboard</button>
+      <button class="tab-btn" onclick="goToMyPicks()">my picks</button>
+      <button class="tab-btn active">journal</button>
+    </nav>
+
+    <div class="cute-divider">
+      <span>★</span><span>♡</span><span>★</span><span>♡</span><span>★</span>
+    </div>
+
+    <section class="white-box">
+      <h2 class="section-title rainbow">My Anime Journal</h2>
+      <div id="journalEntries" class="journal-grid"></div>
+    </section>
+
+  </div>
+
+  <!-- Edit Modal -->
+  <div id="editModal" class="modal">
+    <div class="modal-content edit-modal">
+      <button class="close-btn" onclick="closeEdit()">✕</button>
+
+      <h2 class="modal-title">Edit Entry</h2>
+
+      <div class="edit-section">
+        <label>Progress</label>
+        <select id="editProgress">
+          <option value="watching">Watching</option>
+          <option value="completed">Completed</option>
+          <option value="on-hold">On Hold</option>
+        </select>
+      </div>
+
+      <div class="edit-section">
+        <label>Your Thoughts</label>
+        <textarea id="editReview" placeholder="Write your thoughts..."></textarea>
+      </div>
+
+      <button class="add-btn" onclick="saveEdit()">Save Changes</button>
+    </div>
+  </div>
+
+  <!-- Feedback Modal (Global) -->
+  <div id="feedbackModal" class="feedback-modal">
+    <div class="feedback-box">
+      <p id="feedbackMessage"></p>
+      <button id="feedbackOkBtn">OK</button>
+    </div>
+  </div>
+
+  <script type="module" src="journal.js"></script>
+
+</body>
+</html>

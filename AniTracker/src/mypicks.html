@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>AniTracker • My Picks</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+  <div class="page-container">
+
+    <nav class="top-tabs">
+      <button class="tab-btn" onclick="goHome()">dashboard</button>
+      <button class="tab-btn active">my picks</button>
+      <button class="tab-btn" onclick="goToJournal()">journal</button>
+    </nav>
+
+    <div class="cute-divider">
+      <span>★</span><span>♡</span><span>★</span><span>♡</span><span>★</span>
+    </div>
+
+    <section class="mint-box">
+      <h2 class="section-title">Find Something to Watch</h2>
+
+      <div class="filter-row">
+        <select id="pickType">
+          <option value="anime">Series</option>
+          <option value="movie">Movie</option>
+        </select>
+
+        <select id="pickGenre">
+          <option value="">Any Genre</option>
+          <option value="1">Action</option>
+          <option value="4">Comedy</option>
+          <option value="8">Drama</option>
+          <option value="10">Fantasy</option>
+          <option value="22">Romance</option>
+          <option value="24">Sci-Fi</option>
+          <option value="37">Supernatural</option>
+          <option value="30">Sports</option>
+        </select>
+
+        <select id="pickSort">
+          <option value="">Sort by Popularity (default)</option>
+          <option value="asc">Most Popular → Least</option>
+          <option value="desc">Least Popular → Most</option>
+          <option value="yearAsc">Oldest → Newest</option>
+          <option value="yearDesc">Newest → Oldest</option>
+        </select>
+
+        <button class="kawaii-btn yellow" onclick="applyPicks()">Find</button>
+      </div>
+    </section>
+
+    <section class="white-box">
+      <h2 class="section-title rainbow">Recommendations</h2>
+      <div id="pickResults" class="results-area"></div>
+    </section>
+
+  </div>
+
+  <!-- Modal -->
+  <div id="picksModal" class="modal">
+    <div class="modal-content">
+      <button class="close-btn" onclick="closePicksModal()">✕</button>
+
+      <img id="picksImg" class="modal-img">
+
+      <h2 id="picksTitle" class="modal-title"></h2>
+
+      <p id="picksSynopsis" class="modal-text"></p>
+
+      <p class="modal-details">
+        <span id="picksScore"></span> • 
+        <span id="picksRating"></span> • 
+        <span id="picksSource"></span>
+      </p>
+
+      <p class="modal-details" id="picksRank"></p>
+      <p class="modal-details" id="picksPopularity"></p>
+
+      <p class="modal-details">Genres: <span id="picksGenres"></span></p>
+      <p class="modal-details">Producers: <span id="picksProducers"></span></p>
+      <p class="modal-details">Aired: <span id="picksAired"></span></p>
+
+      <a id="picksLink" class="view-btn" href="#" target="_blank">Open on MyAnimeList</a>
+
+      <button class="add-btn" onclick="addPicksToJournal()">Add to Journal</button>
+    </div>
+  </div>
+
+  <!-- Feedback Modal (Global) -->
+  <div id="feedbackModal" class="feedback-modal">
+    <div class="feedback-box">
+      <p id="feedbackMessage"></p>
+      <button id="feedbackOkBtn">OK</button>
+    </div>
+  </div>
+
+  <script type="module" src="mypicks.js"></script>
+</body>
+</html>

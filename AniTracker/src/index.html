@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>AniTracker • Dashboard</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+  <!-- Anime Popup Modal -->
+  <div id="animeModal" class="modal">
+    <div class="modal-content">
+      <button class="close-btn" onclick="closeModal()">✕</button>
+
+      <img id="modalImg" class="modal-img">
+
+      <h2 id="modalTitle" class="modal-title"></h2>
+
+      <p id="modalSynopsis" class="modal-text"></p>
+
+      <p class="modal-details">
+        <span id="modalScore"></span> • 
+        <span id="modalRating"></span> • 
+        <span id="modalSource"></span>
+      </p>
+
+      <p class="modal-details" id="modalRank"></p>
+      <p class="modal-details" id="modalPopularity"></p>
+
+      <p class="modal-details">
+        Genres: <span id="modalGenres"></span>
+      </p>
+
+      <p class="modal-details">
+        Producers: <span id="modalProducers"></span>
+      </p>
+
+      <p class="modal-details">
+        Aired: <span id="modalAired"></span>
+      </p>
+
+      <a id="modalLink" class="view-btn" href="#" target="_blank"
+        style="margin-top: 10px; display: inline-block;">
+        Open on MyAnimeList
+      </a>
+
+      <button class="add-btn" onclick="addToJournal()">Add to Journal</button>
+    </div>
+  </div>
+
+  <div class="page-container">
+
+    <!-- Top Tabs -->
+    <nav class="top-tabs">
+      <button class="tab-btn active">dashboard</button>
+      <button class="tab-btn" onclick="goToMyPicks()">my picks</button>
+      <button class="tab-btn" onclick="goToJournal()">journal</button>
+    </nav>
+
+    <div class="cute-divider">
+      <span>★</span><span>♡</span><span>★</span><span>♡</span><span>★</span>
+    </div>
+
+    <!-- Search Section -->
+    <section class="mint-box">
+      <h2 class="section-title">Search Anime</h2>
+
+      <div class="search-row">
+        <input id="searchInput" type="text" placeholder="type anime name...">
+        <button class="kawaii-btn" onclick="searchAnime()">Search</button>
+        <button class="kawaii-btn yellow" onclick="randomAnime()">Random!</button>
+      </div>
+    </section>
+
+    <!-- Results Section -->
+    <section class="white-box">
+      <h2 class="section-title rainbow">Results</h2>
+      <div id="results" class="results-area"></div>
+    </section>
+
+  </div>
+
+  <!-- Feedback Modal (Global) -->
+  <div id="feedbackModal" class="feedback-modal">
+    <div class="feedback-box">
+      <p id="feedbackMessage"></p>
+      <button id="feedbackOkBtn">OK</button>
+    </div>
+  </div>
+
+  <script type="module" src="dashboard.js"></script>
+</body>
+</html>
